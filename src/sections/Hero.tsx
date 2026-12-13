@@ -85,7 +85,7 @@ export default function Hero() {
           </span>
         </h1>
         <div className="hero-cta mt-9">
-          <Button variant="light">Explore Menu</Button>
+          <Button variant="light" onClick={() => scrollToSection("menu")}>Explore Menu</Button>
         </div>
       </div>
 
