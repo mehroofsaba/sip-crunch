@@ -11,7 +11,6 @@ import {
 } from "../data/menu";
 import {
   cn,
-  openMenuCategory,
   useMediaQuery,
   useReducedMotion,
 } from "../lib/utils";
@@ -47,7 +46,6 @@ const CHAPTERS: {
   },
 ];
 
-// pistachio → butter → strawberry, matching the three chapters
 const LIQUID_COLORS = [
   "#BFD8A0",
   "#BFD8A0",
@@ -111,7 +109,6 @@ function Chapter({
       aria-labelledby={`title-${cat.id}`}
     >
       <div className="mx-auto grid max-w-[1300px] items-center gap-14 lg:grid-cols-12 lg:gap-10">
-        {/* photographs */}
         <div
           className={cn(
             "relative mx-auto w-full max-w-[460px] lg:col-span-5 lg:max-w-none",
@@ -144,7 +141,6 @@ function Chapter({
           />
         </div>
 
-        {/* the list: always above the liquid */}
         <div
           className={cn(
             "relative z-30 lg:col-span-6",
@@ -187,12 +183,6 @@ function Chapter({
               </Reveal>
             ))}
           </ul>
-          <button
-            onClick={() => openMenuCategory(cat.id)}
-            className="mt-6 text-sm font-semibold underline decoration-espresso/30 underline-offset-4 hover:decoration-espresso"
-          >
-            See it in the menu book
-          </button>
         </div>
       </div>
     </section>
