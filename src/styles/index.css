@@ -167,3 +167,34 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .liq-bubble { display: none; }
 }
+
+
+/* ---------- refined café editorial treatment ---------- */
+:root {
+  --vanilla: #fbf4e9;
+  --espresso: #4a3027;
+  --photo-shadow: 0 24px 60px -34px rgba(63, 39, 28, 0.42);
+}
+.photo-editorial {
+  overflow: hidden;
+  border-radius: 5px;
+  background: #fffaf2;
+  box-shadow: var(--photo-shadow);
+}
+.photo-editorial img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--ease-out);
+}
+.photo-editorial:hover img { transform: scale(1.035); }
+.photo-caption {
+  color: rgba(74, 48, 39, .68);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-editorial img { transition: none; }
+}
