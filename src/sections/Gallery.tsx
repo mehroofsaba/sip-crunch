@@ -5,23 +5,23 @@ import { Reveal } from "../components/Reveal";
 import { GALLERY } from "../data/gallery";
 import { photoUrl } from "../lib/utils";
 
-// An art-directed mosaic: varied tile sizes, but shared edges and gutters.
-// The image itself uses contain, so the original photograph is never cropped.
+// Each group fills a complete 12-column row. Different spans create the
+// reference's wide / narrow / square rhythm without leaving empty holes.
 const TILE_LAYOUT = [
-  { cols: 6, rows: 2, mobileCols: 2, mobileRows: 2 },
-  { cols: 3, rows: 2, mobileCols: 1, mobileRows: 2 },
-  { cols: 3, rows: 2, mobileCols: 1, mobileRows: 2 },
-  { cols: 4, rows: 2, mobileCols: 1, mobileRows: 1 },
-  { cols: 4, rows: 2, mobileCols: 1, mobileRows: 2 },
-  { cols: 4, rows: 2, mobileCols: 2, mobileRows: 2 },
-  { cols: 3, rows: 2, mobileCols: 1, mobileRows: 2 },
-  { cols: 3, rows: 2, mobileCols: 1, mobileRows: 1 },
-  { cols: 6, rows: 2, mobileCols: 2, mobileRows: 1 },
-  { cols: 4, rows: 2, mobileCols: 1, mobileRows: 2 },
-  { cols: 4, rows: 2, mobileCols: 1, mobileRows: 2 },
-  { cols: 4, rows: 2, mobileCols: 2, mobileRows: 1 },
-  { cols: 5, rows: 2, mobileCols: 1, mobileRows: 1 },
-  { cols: 7, rows: 2, mobileCols: 2, mobileRows: 1 },
+  { cols: 6, rows: 6, mobileCols: 1, mobileRows: 2 },
+  { cols: 1, rows: 6, mobileCols: 1, mobileRows: 2 },
+  { cols: 5, rows: 6, mobileCols: 2, mobileRows: 2 },
+  { cols: 4, rows: 5, mobileCols: 1, mobileRows: 2 },
+  { cols: 4, rows: 5, mobileCols: 1, mobileRows: 2 },
+  { cols: 4, rows: 5, mobileCols: 2, mobileRows: 2 },
+  { cols: 2, rows: 6, mobileCols: 1, mobileRows: 2 },
+  { cols: 4, rows: 6, mobileCols: 1, mobileRows: 2 },
+  { cols: 6, rows: 6, mobileCols: 2, mobileRows: 2 },
+  { cols: 3, rows: 5, mobileCols: 1, mobileRows: 2 },
+  { cols: 3, rows: 5, mobileCols: 1, mobileRows: 2 },
+  { cols: 6, rows: 5, mobileCols: 2, mobileRows: 2 },
+  { cols: 5, rows: 5, mobileCols: 1, mobileRows: 2 },
+  { cols: 7, rows: 5, mobileCols: 1, mobileRows: 2 },
 ];
 
 export default function Gallery() {
@@ -46,27 +46,28 @@ export default function Gallery() {
 
         <ul className="gallery-mosaic">
           {GALLERY.map((p, i) => {
-            const layout = TILE_LAYOUT[i % TILE_LAYOUT.length];
+            const tile = TILE_LAYOUT[i % TILE_LAYOUT.length];
             return (
               <motion.li
                 key={p.src}
                 className="gallery-mosaic__item"
                 style={{
-                  "--tile-cols": layout.cols,
-                  "--tile-rows": layout.rows,
-                  "--tile-mobile-cols": layout.mobileCols,
-                  "--tile-mobile-rows": layout.mobileRows,
+                  "--tile-cols": tile.cols,
+                  "--tile-rows": tile.rows,
+                  "--tile-mobile-cols": tile.mobileCols,
+                  "--tile-mobile-rows": tile.mobileRows,
                 } as React.CSSProperties}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "0px 0px -8% 0px" }}
                 transition={{
-                  duration: 0.55,
-                  delay: (i % 4) * 0.045,
+                  duration: 0.5,
+                  delay: (i % 3) * 0.05,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
                 <button
+                  type="button"
                   onClick={() => setOpen(i)}
                   aria-label={`Enlarge photo: ${p.alt}`}
                   className="gallery-mosaic__photo group"
@@ -80,18 +81,6 @@ export default function Gallery() {
                     decoding="async"
                     draggable={false}
                   />
-                  <span className="gallery-mosaic__zoom" aria-hidden="true">
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="h-4 w-4"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    >
-                      <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" />
-                    </svg>
-                  </span>
                 </button>
               </motion.li>
             );
