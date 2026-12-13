@@ -3,26 +3,26 @@ import { ImageReveal, Reveal } from '../components/Reveal';
 import { FAVOURITES, itemsIn, money, type MenuItem } from '../data/menu';
 import { cn } from '../lib/utils';
 
-const SHAPES = ['blob-a', 'blob-b', 'blob-c', 'blob-b', 'blob-a'];
+const SHAPES = ['rounded-[46%_46%_4px_4px]', 'rounded-[4px_4px_46%_46%]', 'rounded-[4px]'];
 // varied sizes and offsets rather than a repeating card grid
 const SLOTS = [
   'lg:col-span-4 lg:mt-0',
+  'lg:col-span-4 lg:mt-20',
+  'lg:col-span-4 lg:mt-8',
+  'lg:col-span-4 lg:col-start-3 lg:-mt-2',
   'lg:col-span-4 lg:mt-16',
-  'lg:col-span-4 lg:mt-4',
-  'lg:col-span-4 lg:col-start-3 lg:-mt-4',
-  'lg:col-span-4 lg:mt-12',
 ];
 
 function Favourite({ item, i }: { item: MenuItem; i: number }) {
   return (
     <Reveal delay={(i % 3) * 0.08} className={cn('group', SLOTS[i % SLOTS.length])}>
       <ImageReveal>
-        <div className={cn('mx-auto aspect-[1/1.02] w-full max-w-[380px] overflow-hidden shadow-lift', SHAPES[i % SHAPES.length])}>
+        <div className={cn('photo-editorial mx-auto aspect-[4/5] w-full max-w-[390px]', SHAPES[i % SHAPES.length])}>
           <FoodImage id={item.id} kind={item.art} alt={item.name} className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
         </div>
       </ImageReveal>
-      <div className="mt-5 text-center">
-        <h3 className="font-serif text-2xl font-medium">{item.name}</h3>
+      <div className="mt-5 text-left">
+        <h3 className="font-serif text-[1.65rem] font-medium tracking-[-0.02em]">{item.name}</h3>
         <p className="mt-1 font-semibold text-espresso/80">{money(item.price)}</p>
       </div>
     </Reveal>
@@ -51,7 +51,7 @@ export default function Favourites() {
       </div>
 
       {/* House specials: a calmer editorial list on a soft pink band */}
-      <div className="relative mx-auto mt-28 max-w-[1300px] overflow-hidden rounded-[2.5rem] bg-[#f8dfdf] px-6 py-14 sm:px-12 sm:py-16">
+      <div className="relative mx-auto mt-28 max-w-[1380px] overflow-hidden rounded-[8px] bg-[#f5e3dc] px-6 py-14 sm:px-12 sm:py-16">
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <p className="eyebrow">Seasonal</p>
@@ -61,7 +61,7 @@ export default function Favourites() {
             {specials.map((s, i) => (
               <Reveal key={s.id} delay={i * 0.06} y={16}>
                 <li className="flex items-center gap-5">
-                  <FoodImage id={s.id} kind={s.art} alt={s.name} className="h-24 w-24 shrink-0 rounded-full shadow-soft ring-4 ring-[#fffaf0]" />
+                  <FoodImage id={s.id} kind={s.art} alt={s.name} className="h-24 w-24 shrink-0 rounded-[4px] shadow-soft" />
                   <div>
                     <div className="flex items-baseline gap-3">
                       <h3 className="font-serif text-xl font-medium leading-tight">{s.name}</h3>
