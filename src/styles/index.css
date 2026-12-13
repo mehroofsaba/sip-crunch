@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --vanilla: #fbf1e3;
+  --espresso: #4a2c21;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scrollbar-gutter: stable;
+  scroll-behavior: auto; /* smooth scrolling is handled in JS so reduced-motion is respected */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--vanilla);
+  color: var(--espresso);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #f2a0ae;
+  color: #4a2c21;
+}
+
+:focus-visible {
+  outline: 2.5px solid #e0657b;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .accent {
+    font-family: 'Bold Geagu', 'Fraunces', Georgia, serif;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: -0.02em;
+  }
+
+  .eyebrow {
+    @apply text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-espresso;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors duration-200 select-none;
+  }
+  .btn-primary {
+    @apply bg-espresso text-cream hover:bg-[#693f30];
+  }
+  .btn-ghost {
+    @apply border border-espresso/70 text-espresso hover:bg-espresso hover:text-cream;
+  }
+  .btn-pink {
+    @apply bg-strawberry-light text-espresso hover:bg-strawberry;
+  }
+
+  .paper {
+    background-color: #f8eedc;
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wood {
+    background-color: #c9976a;
+    background-image: repeating-linear-gradient(
+        92deg,
+        rgba(120, 70, 35, 0.14) 0px,
+        rgba(120, 70, 35, 0) 3px,
+        rgba(255, 230, 190, 0.1) 7px,
+        rgba(120, 70, 35, 0) 14px
+      ),
+      linear-gradient(180deg, #d6a97b, #b9855a);
+  }
+
+  .tape {
+    background: rgba(247, 227, 166, 0.7);
+    box-shadow: 0 1px 2px rgba(74, 44, 33, 0.15);
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-espresso/20 bg-cream px-4 py-3 text-sm text-espresso outline-none transition-colors placeholder:text-espresso/40 focus:border-strawberry-deep;
+  }
+}
+
+/* ---------- dappled light (hero, pour section) ---------- */
+.dapple {
+  position: absolute;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.7), rgba(255, 244, 220, 0.15));
+  filter: blur(22px);
+  border-radius: 40px;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from { transform: translate3d(-12px, 0, 0) skewX(-14deg); }
+  to   { transform: translate3d(26px, 10px, 0) skewX(-18deg); }
+}
+
+/* ---------- pour glass bubbles ---------- */
+.bubble {
+  animation: bubbleRise var(--d, 5s) linear var(--delay, 0s) infinite;
+}
+@keyframes bubbleRise {
+  0%   { transform: translateY(0); opacity: 0; }
+  12%  { opacity: 0.85; }
+  100% { transform: translateY(-230px); opacity: 0; }
+}
+.ice-bob { animation: bob 3.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes bob {
+  from { transform: translateY(-2px) rotate(-2deg); }
+  to   { transform: translateY(3px) rotate(2deg); }
+}
+
+@keyframes floaty {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-8px); }
+}
+.floaty { animation: floaty 4.5s ease-in-out infinite alternate; }
+
+/* ---------- misc ---------- */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.book-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(74, 44, 33, 0.25) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .bubble { display: none; }
+}
+
+/* ---------- liquid menu ---------- */
+.liq-wave {
+  animation: liqWave linear infinite;
+  will-change: transform;
+}
+@keyframes liqWave {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+.liq-bubble {
+  animation: liqRise var(--d, 6s) ease-in var(--delay, 0s) infinite;
+}
+@keyframes liqRise {
+  0%   { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+  15%  { opacity: 0.9; }
+  100% { transform: translate3d(var(--dx, 8px), -120px, 0) scale(1); opacity: 0; }
+}
+
+/* ---------- blob-shaped photographs ---------- */
+.blob-a { border-radius: 58% 42% 55% 45% / 52% 48% 52% 48%; }
+.blob-b { border-radius: 44% 56% 48% 52% / 56% 44% 56% 44%; }
+.blob-c { border-radius: 52% 48% 40% 60% / 46% 56% 44% 54%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .liq-bubble { display: none; }
+}
