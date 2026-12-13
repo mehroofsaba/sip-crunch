@@ -5,23 +5,22 @@ import { Reveal } from "../components/Reveal";
 import { GALLERY } from "../data/gallery";
 import { photoUrl } from "../lib/utils";
 
-// Each group fills a complete 12-column row. Different spans create the
-// reference's wide / narrow / square rhythm without leaving empty holes.
+// Every desktop row adds up to 12 columns, so the mosaic stays tightly aligned.
 const TILE_LAYOUT = [
-  { cols: 6, rows: 6, mobileCols: 1, mobileRows: 2 },
-  { cols: 1, rows: 6, mobileCols: 1, mobileRows: 2 },
-  { cols: 5, rows: 6, mobileCols: 2, mobileRows: 2 },
-  { cols: 4, rows: 5, mobileCols: 1, mobileRows: 2 },
-  { cols: 4, rows: 5, mobileCols: 1, mobileRows: 2 },
-  { cols: 4, rows: 5, mobileCols: 2, mobileRows: 2 },
-  { cols: 2, rows: 6, mobileCols: 1, mobileRows: 2 },
-  { cols: 4, rows: 6, mobileCols: 1, mobileRows: 2 },
-  { cols: 6, rows: 6, mobileCols: 2, mobileRows: 2 },
-  { cols: 3, rows: 5, mobileCols: 1, mobileRows: 2 },
-  { cols: 3, rows: 5, mobileCols: 1, mobileRows: 2 },
-  { cols: 6, rows: 5, mobileCols: 2, mobileRows: 2 },
-  { cols: 5, rows: 5, mobileCols: 1, mobileRows: 2 },
-  { cols: 7, rows: 5, mobileCols: 1, mobileRows: 2 },
+  { cols: 5, mobileCols: 2 },
+  { cols: 2, mobileCols: 1 },
+  { cols: 5, mobileCols: 1 },
+  { cols: 4, mobileCols: 1 },
+  { cols: 4, mobileCols: 1 },
+  { cols: 4, mobileCols: 2 },
+  { cols: 2, mobileCols: 1 },
+  { cols: 4, mobileCols: 1 },
+  { cols: 6, mobileCols: 2 },
+  { cols: 3, mobileCols: 1 },
+  { cols: 3, mobileCols: 1 },
+  { cols: 6, mobileCols: 2 },
+  { cols: 5, mobileCols: 1 },
+  { cols: 7, mobileCols: 1 },
 ];
 
 export default function Gallery() {
@@ -53,16 +52,14 @@ export default function Gallery() {
                 className="gallery-mosaic__item"
                 style={{
                   "--tile-cols": tile.cols,
-                  "--tile-rows": tile.rows,
                   "--tile-mobile-cols": tile.mobileCols,
-                  "--tile-mobile-rows": tile.mobileRows,
                 } as React.CSSProperties}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "0px 0px -8% 0px" }}
                 transition={{
-                  duration: 0.5,
-                  delay: (i % 3) * 0.05,
+                  duration: 0.45,
+                  delay: (i % 3) * 0.035,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
@@ -70,7 +67,7 @@ export default function Gallery() {
                   type="button"
                   onClick={() => setOpen(i)}
                   aria-label={`Enlarge photo: ${p.alt}`}
-                  className="gallery-mosaic__photo group"
+                  className="gallery-mosaic__photo"
                 >
                   <img
                     src={photoUrl(p.src)}
