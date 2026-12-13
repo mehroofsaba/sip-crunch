@@ -7,16 +7,18 @@ function Print({
   w,
   h,
   className,
+  ratio = "aspect-[4/3]",
 }: {
   src: string;
   alt: string;
   w: number;
   h: number;
   className?: string;
+  ratio?: string;
 }) {
   return (
     <ImageReveal className={className}>
-      <div className="photo-editorial aspect-[4/3]">
+      <div className={`photo-editorial ${ratio}`}>
         <img
           src={photoUrl(src)}
           alt={alt}
@@ -24,7 +26,7 @@ function Print({
           height={h}
           loading="lazy"
           decoding="async"
-          className="h-auto w-full"
+          className="h-full w-full object-cover"
         />
       </div>
     </ImageReveal>
@@ -54,29 +56,30 @@ export default function Intro() {
           </p>
         </Reveal>
 
-        {/* A clean, layered photo composition — original photography retained. */}
+        {/* The counter is the anchor; the interior and croissant support it. */}
         <div className="relative lg:col-span-8">
-          <div className="grid grid-cols-12 items-start gap-4 sm:gap-6 lg:gap-7">
+          <div className="grid grid-cols-12 items-stretch gap-3 sm:gap-5 lg:gap-6">
+            <Print
+              src="gallery-counter"
+              alt="The coffee counter and espresso machine seen through the open doors"
+              w={300}
+              h={440}
+              ratio="aspect-[4/5]"
+              className="col-span-7 row-span-2 self-center"
+            />
             <Print
               src="cafe-interior"
               alt="Café interior with pink flowers on a wooden table"
               w={350}
               h={237}
-              className="col-span-7"
-            />
-            <Print
-              src="gallery-counter"
-              alt="The coffee counter seen through the open doors"
-              w={300}
-              h={440}
-              className="col-span-5 mt-12 sm:mt-20"
+              className="col-span-5"
             />
             <Print
               src="butter-croissant"
               alt="A butter croissant on a floral plate"
               w={305}
               h={218}
-              className="col-span-7 -mt-3 sm:-mt-8"
+              className="col-span-5"
             />
           </div>
         </div>

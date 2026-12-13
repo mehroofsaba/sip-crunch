@@ -25,25 +25,25 @@ export default function Gallery() {
           </h2>
         </Reveal>
 
-        {/* masonry: every photo keeps its own proportions */}
-        <ul className="columns-2 gap-3 sm:gap-5 md:columns-3 lg:columns-4">
+        {/* A deliberate, aligned photo grid — the original photographs stay untouched. */}
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
           {GALLERY.map((p, i) => (
             <motion.li
               key={p.src}
-              className="mb-3 break-inside-avoid sm:mb-5"
-              initial={{ opacity: 0, y: 26 }}
+              className="min-w-0"
+              initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "0px 0px -8% 0px" }}
               transition={{
-                duration: 0.7,
-                delay: (i % 4) * 0.07,
+                duration: 0.6,
+                delay: (i % 4) * 0.05,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
               <button
                 onClick={() => setOpen(i)}
                 aria-label={`Enlarge photo: ${p.alt}`}
-                className="group relative block w-full overflow-hidden rounded-2xl bg-paper shadow-[0_14px_30px_-22px_rgba(74,44,33,0.7)]"
+                className="group relative block aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-paper shadow-[0_14px_30px_-22px_rgba(74,44,33,0.7)]"
               >
                 <img
                   src={photoUrl(p.src)}
@@ -53,9 +53,9 @@ export default function Gallery() {
                   loading="lazy"
                   decoding="async"
                   draggable={false}
-                  className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.07]"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
                 />
-                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/35 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
+                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/30 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
                 <span
                   className="pointer-events-none absolute bottom-3 right-3 grid h-9 w-9 translate-y-2 place-items-center rounded-full bg-cream/90 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
                   aria-hidden="true"
