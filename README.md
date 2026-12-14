@@ -1,4 +1,4 @@
-# SIP&CRUNCH — "A little sip, a little crunch."
+# SIP&CRUNCH - "A little sip, a little crunch."
 
 A front-end-only café website: immersive storefront hero, a page-as-glass liquid scroll
 experience, a 3D flip-book menu, favourites, story, masonry gallery and Find Us.
@@ -15,12 +15,12 @@ npm run preview
 ```
 
 ## Where things live
-- `src/data/menu.ts` – all dishes, prices, descriptions, categories, favourites
-- `src/data/gallery.ts` – gallery photos (src, alt, width, height)
-- `src/data/cafe.ts` – address, hours, phone, email, socials (empty = shows "Coming soon")
-- `src/sections/` – Hero, Intro, LiquidMenu, BookSection, Favourites, OurStory, Gallery, FindUs, Footer
-- `src/components/Liquid.tsx` – scroll-driven liquid (waves, bubbles, colour shift; reverses on scroll up)
-- `src/components/MenuBook/` – 3D flip-book (two-page spread on desktop, single page on mobile; swipe, arrow keys)
+- `src/data/menu.ts` - all dishes, prices, descriptions, categories, favourites
+- `src/data/gallery.ts` - gallery photos (src, alt, width, height)
+- `src/data/cafe.ts` - address, hours, phone, email, socials (empty = shows "Coming soon")
+- `src/sections/` - Hero, Intro, LiquidMenu, BookSection, Favourites, OurStory, Gallery, FindUs, Footer
+- `src/components/Liquid.tsx` - scroll-driven liquid (waves, bubbles, colour shift; reverses on scroll up)
+- `src/components/MenuBook/` - 3D flip-book (two-page spread on desktop, single page on mobile; swipe, arrow keys)
 
 ## Adding a dish / photo
 Add an entry to `src/data/menu.ts`. To show a real photo, drop `public/photos/<item-id>.jpg`;
