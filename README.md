@@ -36,4 +36,4 @@ and lightbox, skip link, reserved image dimensions.
 
 ## Notes
 The photos in `public/photos/` are crops from the reference images supplied; several are low
-resolution — replace them with originals. Dishes without a photo use built-in SVG illustrations.
+resolution - replace them with originals. Dishes without a photo use built-in SVG illustrations.
