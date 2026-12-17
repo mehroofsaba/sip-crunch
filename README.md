@@ -1,4 +1,4 @@
-# SIP&CRUNCH : "A little sip, a little crunch."
+# SIP&CRUNCH :- "A little sip, a little crunch."
 
 A front-end-only café website: immersive storefront hero, a page-as-glass liquid scroll
 experience, a 3D flip-book menu, favourites, story, masonry gallery and Find Us.
