@@ -1,6 +1,6 @@
 # SIP&CRUNCH :- "A little sip, a little crunch."
 
-A front-end-only café website: immersive storefront hero, a page-as-glass liquid scroll
+A front-end-only café website: immersive storefront hero, a page as glass liquid scroll
 experience, a 3D flip-book menu, favourites, story, masonry gallery and Find Us.
 No cart, checkout, accounts or backend (by design).
 
