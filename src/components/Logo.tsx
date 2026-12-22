@@ -1,13 +1,14 @@
-import { cn } from '../lib/utils';
-
-/** Editorial wordmark: a tight bold serif with a playful ampersand. */
-export default function Logo({ tone = 'dark', className }: { tone?: 'dark' | 'light'; className?: string }) {
+/** Illustrated SIP&CRUNCH wordmark, cropped to its lettering for compact brand placements. */
+export default function Logo({ className }: { tone?: 'dark' | 'light'; className?: string }) {
   return (
-    <span
-      className={cn('select-none whitespace-nowrap font-serif text-[1.55rem] font-extrabold uppercase leading-none tracking-[-0.045em]', tone === 'dark' ? 'text-espresso' : 'text-cream', className)}
-      aria-label="SIP&CRUNCH"
-    >
-      Sip<span className="accent mx-[0.03em] text-[1.05em] normal-case not-italic text-strawberry-deep">&amp;</span>Crunch
+    <span className={`relative inline-block shrink-0 overflow-hidden ${className ?? 'h-12 w-48'}`}>
+      <img
+        src="/photos/sip-crunch-logo.png"
+        alt="SIP&CRUNCH Café"
+        draggable={false}
+        className="absolute inset-0 h-full w-full object-cover"
+        style={{ objectPosition: 'center 78%' }}
+      />
     </span>
   );
 }

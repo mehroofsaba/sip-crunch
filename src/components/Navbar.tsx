@@ -37,10 +37,10 @@ export default function Navbar() {
           aria-label="SIP&CRUNCH, back to top"
           className={cn('rounded-2xl px-4 py-2.5 transition-colors duration-500', scrolled ? 'bg-transparent' : 'bg-vanilla/75 backdrop-blur-sm')}
         >
-          <Logo className="text-[1.35rem] sm:text-[1.55rem]" />
+          <Logo className="h-11 w-44 sm:h-12 sm:w-52" />
         </a>
 
-        <ul className={cn('hidden items-center gap-9 rounded-full px-8 py-3 text-[0.95rem] font-medium transition-colors duration-500 md:flex', scrolled ? 'bg-transparent' : 'bg-vanilla/70 backdrop-blur-sm')}>
+        <ul className={cn('hidden items-center gap-9 rounded-full px-8 py-3 text-[0.95rem] font-medium transition-colors duration-500', scrolled ? 'bg-transparent' : 'bg-vanilla/70 backdrop-blur-sm')}>
           {LINKS.map((l) => (
             <li key={l.id}>
               <button className="group relative py-1 hover:text-strawberry-deep" onClick={() => go(l.id)}>
