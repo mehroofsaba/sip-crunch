@@ -40,6 +40,18 @@ export default function Intro() {
       className="relative overflow-hidden bg-vanilla px-5 pb-28 pt-20 sm:px-8 sm:pb-36 sm:pt-28"
       aria-labelledby="intro-title"
     >
+      <Reveal className="mx-auto mb-10 flex justify-center sm:mb-14">
+        <img
+          src={photoUrl("sip-crunch-logo", "webp")}
+          alt="SIP&CRUNCH café illustrated logo with a floral latte cup, croissant and cherry blossoms"
+          width={320}
+          height={221}
+          loading="lazy"
+          decoding="async"
+          className="h-auto w-[min(76vw,320px)] drop-shadow-[0_12px_18px_rgba(74,44,33,0.08)]"
+        />
+      </Reveal>
+
       <div className="mx-auto grid max-w-[1380px] items-center gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="relative z-10 lg:col-span-4">
           <p className="eyebrow">Welcome</p>
@@ -56,7 +68,6 @@ export default function Intro() {
           </p>
         </Reveal>
 
-        {/* The counter is the anchor; the interior and croissant support it. */}
         <div className="relative lg:col-span-8">
           <div className="grid grid-cols-12 items-stretch gap-3 sm:gap-5 lg:gap-6">
             <Print
