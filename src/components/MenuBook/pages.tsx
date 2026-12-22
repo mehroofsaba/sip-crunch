@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import FoodImage from '../FoodImage';
-import Logo from '../Logo';
 import Button from '../Button';
 import { photoUrl, cn, scrollToSection } from '../../lib/utils';
 import { money, type Category, type MenuItem } from '../../data/menu';
@@ -13,7 +12,6 @@ export type PageDef =
 
 type Side = 'left' | 'right';
 
-/** Split a category over as few pages as possible (max 4 per page), keeping the pages balanced. */
 export function chunkItems<T>(items: T[], max = 4): T[][] {
   const pages = Math.max(1, Math.ceil(items.length / max));
   const base = Math.floor(items.length / pages);
@@ -28,7 +26,6 @@ export function chunkItems<T>(items: T[], max = 4): T[][] {
   return out;
 }
 
-/** Soft shadow where the page curves into the spine. */
 function SpineShade({ side }: { side: Side }) {
   return (
     <div
@@ -46,8 +43,6 @@ function PageFrame({ side, children }: { side: Side; children: ReactNode }) {
     </div>
   );
 }
-
-/* ---------------------------------- tiles ---------------------------------- */
 
 function Tile({ item, wide, tilt }: { item: MenuItem; wide: boolean; tilt: number }) {
   return (
@@ -71,8 +66,6 @@ function Tile({ item, wide, tilt }: { item: MenuItem; wide: boolean; tilt: numbe
   );
 }
 
-/* ---------------------------------- pages ---------------------------------- */
-
 export function CategoryPage({ def, side, number }: { def: Extract<PageDef, { kind: 'cat' }>; side: Side; number: number }) {
   const tilts = [-1.2, 1, 0.8, -0.9];
   const { cat, items, part, parts } = def;
@@ -88,13 +81,11 @@ export function CategoryPage({ def, side, number }: { def: Extract<PageDef, { ki
           </div>
           <span className="mb-[0.2em] h-[1.1em] w-[3.6em] shrink-0 rounded-[0.2em]" style={{ background: cat.accent }} aria-hidden="true" />
         </header>
-
         <ul className="grid min-h-0 flex-1 grid-cols-2 auto-rows-fr gap-x-[1.8em] gap-y-[1.6em] px-[0.4em] pb-[0.6em] pt-[0.4em]">
           {items.map((it, i) => (
             <Tile key={it.id} item={it} wide={items.length % 2 === 1 && i === items.length - 1} tilt={tilts[i % tilts.length]} />
           ))}
         </ul>
-
         <footer className="mt-[0.2em] text-right font-serif text-[0.8em] text-espresso/55">{number}</footer>
       </div>
     </PageFrame>
@@ -104,13 +95,19 @@ export function CategoryPage({ def, side, number }: { def: Extract<PageDef, { ki
 export function IntroPage() {
   return (
     <PageFrame side="left">
-      <div className="flex h-full flex-col items-center justify-between px-[3em] pb-[2.6em] pt-[3.2em] text-center">
-        <div>
-          <Logo className="origin-top scale-[1.5]" />
-          <p className="mt-[3.2em] font-hand text-[length:max(18px,2em)] leading-none text-espresso/80">a little sip, a little crunch.</p>
+      <div className="flex h-full flex-col items-center justify-between px-[2.4em] pb-[2.4em] pt-[2.2em] text-center">
+        <div className="flex w-full flex-1 items-center justify-center">
+          <img
+            src={photoUrl('sip-crunch-logo', 'webp')}
+            alt="SIP&CRUNCH illustrated café logo"
+            width={320}
+            height={221}
+            className="h-auto w-[94%] max-w-[28em]"
+            draggable={false}
+          />
         </div>
-        <div className="w-full flex-1 pt-[2em]">
-          <div className="relative mx-auto h-full max-h-[22em] w-[88%] -rotate-1 overflow-hidden rounded-[0.5em] ring-[0.4em] ring-[#fffaf0] shadow-[0_0.6em_1.4em_-0.8em_rgba(74,44,33,0.6)]">
+        <div className="w-full max-h-[19em] flex-1 pt-[1.2em]">
+          <div className="relative mx-auto h-full w-[88%] -rotate-1 overflow-hidden rounded-[0.5em] ring-[0.4em] ring-[#fffaf0] shadow-[0_0.6em_1.4em_-0.8em_rgba(74,44,33,0.6)]">
             <img src={photoUrl('gallery-storefront')} alt="The SIP&CRUNCH storefront" className="h-full w-full object-cover" draggable={false} />
           </div>
         </div>
