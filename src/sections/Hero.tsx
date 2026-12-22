@@ -11,20 +11,12 @@ export default function Hero() {
     if (!root.current || reduced) return;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(
-        ".hero-img",
-        { scale: 1.12, duration: 2.6, ease: "power2.out" },
-        0,
-      )
+      tl.from(".hero-img", { scale: 1.12, duration: 2.6, ease: "power2.out" }, 0)
         .from(".hero-shade", { opacity: 0, duration: 1.4 }, 0)
-        .from(
-          ".hero-line > span",
-          { yPercent: 110, duration: 1.1, stagger: 0.14 },
-          0.35,
-        )
+        .from(".hero-brand-sign", { y: -18, opacity: 0, duration: 1.1 }, 0.25)
+        .from(".hero-line > span", { yPercent: 110, duration: 1.1, stagger: 0.14 }, 0.35)
         .from(".hero-cta", { y: 24, opacity: 0, duration: 0.8 }, 0.95);
 
-      // the photograph drifts slower than the page
       gsap.to(".hero-parallax", {
         yPercent: 14,
         ease: "none",
@@ -68,9 +60,23 @@ export default function Hero() {
           className="hero-img h-full w-full object-cover object-[50%_20%]"
         />
       </div>
-      {/* keeps the headline readable over the dark glass without dulling the sunlight */}
       <div className="hero-shade absolute inset-0 bg-gradient-to-r from-espresso/60 via-espresso/15 to-transparent" />
       <div className="hero-shade absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-espresso/35 to-transparent" />
+
+      {/* The original illustrated mark replaces the placeholder lettering on the storefront sign. */}
+      <div
+        className="hero-brand-sign pointer-events-none absolute left-1/2 top-[1.5%] z-20 h-[clamp(104px,13vw,184px)] w-[clamp(300px,44vw,650px)] -translate-x-1/2 overflow-hidden rounded-[2px] bg-[#f8e8d2]/95 shadow-[0_5px_18px_rgba(53,29,18,0.16)] sm:top-[1.8%]"
+        aria-label="SIP&CRUNCH Café illustrated storefront sign"
+      >
+        <img
+          src="/photos/sip-crunch-logo.webp"
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          className="h-full w-full object-cover"
+          style={{ objectPosition: "center 78%" }}
+        />
+      </div>
 
       <div className="hero-copy relative mx-auto flex h-full max-w-[1400px] flex-col justify-end px-5 pb-32 sm:px-8 sm:pb-36 lg:justify-center lg:pb-16 lg:pt-40">
         <h1 className="font-serif text-[length:clamp(2.7rem,7.2vw,6.2rem)] font-medium leading-[0.96] tracking-[-0.02em] text-cream [text-shadow:0_2px_40px_rgba(40,20,10,0.45)]">
@@ -89,7 +95,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* soft scalloped edge into the cream page */}
       <svg
         viewBox="0 0 1440 120"
         preserveAspectRatio="none"
