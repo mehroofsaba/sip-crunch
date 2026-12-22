@@ -3,7 +3,7 @@ export default function Logo({ className }: { tone?: 'dark' | 'light'; className
   return (
     <span className={`relative inline-block shrink-0 overflow-hidden ${className ?? 'h-12 w-48'}`}>
       <img
-        src="/photos/sip-crunch-logo.webp"
+        src="/photos/sip-crunch-logo.png"
         alt="SIP&CRUNCH Café"
         draggable={false}
         className="absolute inset-0 h-full w-full object-cover"
