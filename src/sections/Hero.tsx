@@ -69,7 +69,7 @@ export default function Hero() {
         aria-label="SIP&CRUNCH Café illustrated storefront sign"
       >
         <img
-          src="/photos/sip-crunch-logo.webp"
+          src="/photos/sip-crunch-logo.png"
           alt=""
           aria-hidden="true"
           draggable={false}
